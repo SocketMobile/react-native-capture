@@ -1,0 +1,52 @@
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - name: Require a version tag
+        if: github.ref_type != 'tag'
+        run: |
+          echo "::error::Run this workflow from a version tag, not a branch."
+          exit 1
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Check tag matches package.json version
+        run: |
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          if [ "$PKG_VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME != package.json version $PKG_VERSION"
+            exit 1
+          fi
+
+      - name: Check prebuilt lib/ is present
+        run: |
+          for f in lib/commonjs/index.js lib/module/index.js lib/typescript/src/index.d.ts; do
+            test -f "$f" || { echo "::error::missing $f"; exit 1; }
+          done
+
+      # A leftover .npmrc with an empty ${NPM_TOKEN} would mask OIDC failures with a misleading auth error.
+      - name: Remove committed .npmrc
+        run: rm -f .npmrc
+
+      - name: Publish (trusted publishing, provenance is automatic)
+        run: npm publish --ignore-scripts

@@ -1,5 +1,23 @@
 # Changelog
 
+## Version 2.1.10
+
+### New
+
+  * N/A
+
+
+### Improvements
+
+  * N/A
+
+
+### Bug fixes
+
+  * We have fixed the [version of the Android SDK](https://github.com/SocketMobile/react-native-capture/issues/29)
+
+
+
 ## Version 2.1.8
 
 ### New

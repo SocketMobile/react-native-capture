@@ -1,8 +1,18 @@
-# React Native CaptureSDK - Version 2.1.8
+# React Native CaptureSDK - Version 2.1.10
 
 This React Native module allows a React Native application to use and control Socket Mobile wireless barcode scanners, NFC Reader/Writer, and Camera to capture and deliver data capture to such application.
 
 The React Native CaptureSDK fully supports the React Native new architecture.
+
+## PLEASE UPDATE YOUR CAPTURESDK TO 2.1
+
+> [!WARNING]
+> As we're transitioning our scanners to Bluetooth Low Energy and improving our CaptureSDKs, we recommend you to update to the latest version 2.1 to be compatible and benefit from all our latest features.
+
+> [!WARNING]
+> Also, we don't publish new versions on Cocoapods anymore as it will be end of life and read-only in a few days. We strongly recommend our Developers to use Swift Package Manager in general into their projects. A future version of react-native framework is in the making to fully support SPM soon.
+
+Please visit [our brand new Developer Portal and documentation](https://socketmobile.dev/docs/) to see the latest versions of our CaptureSDK.
 
 ## Devices compatibility and CaptureSDK versions
 
@@ -329,7 +339,7 @@ import { SocketCamViewContainer, Trigger, SocketCamTypes } from 'react-native-ca
 
 **Android note:** On Android, mount `SocketCamViewContainer` as soon as `helper.rootCapture` is available (before the user enables SocketCam). This starts the SocketCam extension process in the background. Without this, enabling SocketCam returns error `-32 (ESKT_NOTAVAILABLE)`.
 
-For more on SocketCam, [check out the docs](https://docs.socketmobile.com/react-native-capture/en/latest/socketCam.html). For custom views, [read more here](https://docs.socketmobile.com/react-native-capture/en/latest/socketCamCustom.html).
+For more on SocketCam, [check out the documentation on our brand new Developer Portal](https://socketmobile.dev/docs/socketcam/requirements). For custom views, [read more here](https://socketmobile.dev/docs/socketcam/implementation#sample-code-for-socketcam-presented-as-a-subview).
 
 ## Migration guide from 1.x to 2.0
 
@@ -437,7 +447,7 @@ And before the closing `</manifest>` tag:
 </queries>
 ```
 
-For more details, see the [Android docs](https://docs.socketmobile.com/capture/java/en/latest/android/getting-started.html#enable-cleartext-traffic).
+For more details, see the [Android docs on our new Developer Portal](https://socketmobile.dev/docs/getting-started).
 
 ## Enabling SocketCam on iOS
 
@@ -455,4 +465,4 @@ In your `Info.plist`, add camera access and the Companion URL scheme:
 
 ## Documentation
 
-More documentation available at [Socket online documentation](https://docs.socketmobile.com/react-native-capture/en/latest/ 'docs.socketmobile.com').
+More documentation available on our [new Socket Mobile Developer Portal and documentation](https://socketmobile.dev/docs).
